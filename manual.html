@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily 使用说明书</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+      'Microsoft YaHei', sans-serif;
+    background: #f8fafc; color: #1e293b; line-height: 1.75; font-size: 15px;
+  }
+
+  /* 侧边导航 */
+  .sidebar {
+    position: fixed; top: 0; left: 0; width: 220px; height: 100vh;
+    background: #1e1b4b; color: #c7d2fe; overflow-y: auto; padding: 28px 0 40px;
+    z-index: 100;
+  }
+  .sidebar-logo {
+    font-size: 22px; font-weight: 800; color: #fff;
+    padding: 0 22px 24px; border-bottom: 1px solid rgba(255,255,255,.1);
+    margin-bottom: 16px; letter-spacing: -.5px;
+  }
+  .sidebar-logo span { color: #818cf8; }
+  .nav-section { padding: 4px 12px; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; color: #6366f1; margin: 12px 0 4px; }
+  .sidebar a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 22px; color: #a5b4fc; text-decoration: none;
+    font-size: 13.5px; border-radius: 0; transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  .sidebar a:hover { color: #fff; background: rgba(99,102,241,.2); border-left-color: #6366f1; }
+
+  /* 主内容 */
+  .main { margin-left: 220px; padding: 48px 60px 80px; max-width: 960px; }
+
+  /* 封面 */
+  .cover {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
+    color: #fff; padding: 60px; border-radius: 20px; margin-bottom: 56px;
+    position: relative; overflow: hidden;
+  }
+  .cover::after {
+    content: '📅'; font-size: 180px; position: absolute;
+    right: -20px; top: -30px; opacity: .08; pointer-events: none;
+  }
+  .cover-badge {
+    display: inline-block; background: rgba(99,102,241,.4); color: #c7d2fe;
+    border: 1px solid rgba(165,180,252,.3); border-radius: 99px;
+    padding: 4px 14px; font-size: 12px; font-weight: 600; margin-bottom: 18px;
+    letter-spacing: .5px;
+  }
+  .cover h1 { font-size: 42px; font-weight: 900; letter-spacing: -1px; margin-bottom: 10px; }
+  .cover p  { color: #c7d2fe; font-size: 16px; max-width: 480px; }
+
+  /* 章节标题 */
+  .chapter {
+    margin-bottom: 56px; scroll-margin-top: 30px;
+  }
+  .chapter-title {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 24px; font-weight: 800; color: #1e293b;
+    padding-bottom: 12px; border-bottom: 2px solid #e0e7ff;
+    margin-bottom: 24px; letter-spacing: -.4px;
+  }
+  .chapter-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  h3 {
+    font-size: 17px; font-weight: 700; color: #312e81;
+    margin: 28px 0 10px; display: flex; align-items: center; gap: 6px;
+  }
+  h3::before { content: ''; width: 4px; height: 16px; background: #6366f1;
+    border-radius: 2px; display: inline-block; flex-shrink: 0; }
+  p { margin-bottom: 12px; color: #334155; }
+
+  /* 提示框 */
+  .tip, .warn, .info {
+    border-radius: 10px; padding: 14px 18px; margin: 16px 0;
+    display: flex; gap: 12px; align-items: flex-start; font-size: 14px;
+  }
+  .tip  { background: #f0fdf4; border-left: 4px solid #22c55e; color: #166534; }
+  .warn { background: #fffbeb; border-left: 4px solid #f59e0b; color: #92400e; }
+  .info { background: #eff6ff; border-left: 4px solid #3b82f6; color: #1e40af; }
+  .tip-icon, .warn-icon, .info-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* 步骤列表 */
+  .steps { list-style: none; margin: 12px 0 20px; }
+  .steps li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 10px 0; border-bottom: 1px solid #f1f5f9;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 50%; background: #6366f1;
+    color: #fff; font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .steps li span { color: #334155; font-size: 14px; }
+
+  /* 功能表格 */
+  .feat-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px; margin: 16px 0 24px;
+  }
+  .feat-card {
+    background: #fff; border: 1.5px solid #e0e7ff; border-radius: 12px;
+    padding: 16px; transition: box-shadow .15s;
+  }
+  .feat-card:hover { box-shadow: 0 4px 16px rgba(99,102,241,.12); }
+  .feat-card-icon { font-size: 26px; margin-bottom: 8px; }
+  .feat-card-title { font-weight: 700; font-size: 14px; color: #1e293b; margin-bottom: 4px; }
+  .feat-card-desc  { font-size: 12.5px; color: #64748b; line-height: 1.6; }
+
+  /* 快捷键表 */
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14px; }
+  th { background: #f1f5f9; color: #475569; font-weight: 700; padding: 10px 14px;
+    text-align: left; border-bottom: 2px solid #e2e8f0; }
+  td { padding: 9px 14px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+  tr:hover td { background: #fafafa; }
+  kbd {
+    background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 5px;
+    padding: 2px 7px; font-size: 12px; font-family: monospace; color: #1e293b;
+  }
+
+  /* 高亮徽章 */
+  .badge {
+    display: inline-block; border-radius: 99px; padding: 2px 9px;
+    font-size: 11px; font-weight: 600; vertical-align: middle; margin: 0 2px;
+  }
+  .badge-purple { background: #ede9fe; color: #6d28d9; }
+  .badge-blue   { background: #dbeafe; color: #1d4ed8; }
+  .badge-green  { background: #dcfce7; color: #15803d; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-red    { background: #fee2e2; color: #b91c1c; }
+
+  /* 颜色示例块 */
+  .color-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+  .color-dot {
+    display: flex; align-items: center; gap: 6px; font-size: 13px; color: #475569;
+  }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
+  /* 分隔线 */
+  hr { border: none; border-top: 1px solid #e2e8f0; margin: 32px 0; }
+
+  @media print {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 30px; }
+    .cover { background: #1e1b4b !important; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 侧边导航 -->
+<nav class="sidebar">
+  <div class="sidebar-logo">Daily <span>·</span> 手册</div>
+  <div class="nav-section">快速入门</div>
+  <a href="#overview">📖 产品概览</a>
+  <a href="#start">🚀 快速上手</a>
+  <div class="nav-section">功能模块</div>
+  <a href="#todo">✅ 待办事项</a>
+  <a href="#notes">📝 笔记</a>
+  <a href="#diary">📔 日记</a>
+  <a href="#ainews">🤖 AI 资讯</a>
+  <a href="#reminder">⏰ 提醒</a>
+  <div class="nav-section">高级功能</div>
+  <a href="#annotation">🖊 批注与插图</a>
+  <a href="#data">💾 数据管理</a>
+  <a href="#settings">⚙️ 页面设置</a>
+  <a href="#shortcut">⌨️ 快捷键</a>
+</nav>
+
+<!-- 主内容 -->
+<main class="main">
+
+  <!-- 封面 -->
+  <div class="cover">
+    <div class="cover-badge">使用说明书 · v1.0</div>
+    <h1>Daily</h1>
+    <p>一站式个人效率工具，集待办、笔记、日记、AI 资讯与提醒于一体，所有数据本地存储，无需账号。</p>
+  </div>
+
+  <!-- 产品概览 -->
+  <section class="chapter" id="overview">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#ede9fe">📖</div>
+      产品概览
+    </div>
+    <p>Daily 是一个纯浏览器端运行的个人效率工具，无需安装、无需联网（AI 资讯除外），所有数据存储在本地浏览器中。</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-card-icon">✅</div>
+        <div class="feat-card-title">待办事项</div>
+        <div class="feat-card-desc">按日期、优先级、负责人管理任务，支持评论备注</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">📝</div>
+        <div class="feat-card-title">笔记</div>
+        <div class="feat-card-desc">富文本编辑、批注插图、附件上传、折叠卡片</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">📔</div>
+        <div class="feat-card-title">日记</div>
+        <div class="feat-card-desc">日历视图、天气记录、密码保护、自动草稿</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">🤖</div>
+        <div class="feat-card-title">AI 资讯</div>
+        <div class="feat-card-desc">每日 AI 新闻推送，中文翻译，每日速览摘要</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">⏰</div>
+        <div class="feat-card-title">定时提醒</div>
+        <div class="feat-card-desc">设置多个提醒时间，浏览器通知，随时开关</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">💾</div>
+        <div class="feat-card-title">数据备份</div>
+        <div class="feat-card-desc">一键导出全部数据为 JSON，随时导入恢复</div>
+      </div>
+    </div>
+    <div class="info">
+      <div class="info-icon">ℹ️</div>
+      <div>所有数据保存在浏览器 <strong>localStorage</strong> 中。清除浏览器缓存会导致数据丢失，建议定期使用导出功能备份。</div>
+    </div>
+  </section>
+
+  <!-- 快速上手 -->
+  <section class="chapter" id="start">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#dcfce7">🚀</div>
+      快速上手
+    </div>
+    <p>直接用浏览器打开 <strong>index.html</strong> 文件即可使用，无需安装任何依赖。</p>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>双击 <strong>index.html</strong> 或将其拖入浏览器窗口打开</span></li>
+      <li><span class="step-num">2</span><span>顶部导航栏切换不同功能模块（待办 / 笔记 / 日记 / AI 资讯 / 提醒）</span></li>
+      <li><span class="step-num">3</span><span>在「待办」里添加第一条任务，填写内容、日期和优先级后点「添加」</span></li>
+      <li><span class="step-num">4</span><span>在「笔记」里记录经验和总结，支持富文本格式</span></li>
+      <li><span class="step-num">5</span><span>在「日记」里记录每日心情，可设置天气并添加图片</span></li>
+      <li><span class="step-num">6</span><span>点击右上角齿轮图标 ⚙️ 可调整页面布局和导出数据</span></li>
+    </ul>
+    <div class="tip">
+      <div class="tip-icon">💡</div>
+      <div>建议使用 Chrome 或 Edge 浏览器以获得最佳体验，尤其是浏览器通知提醒功能。</div>
+    </div>
+  </section>
+
+  <!-- 待办事项 -->
+  <section class="chapter" id="todo">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#dbeafe">✅</div>
+      待办事项
+    </div>
+
+    <h3>添加任务</h3>
+    <p>在顶部输入框填写任务内容，选择日期和优先级，点击「添加」或按 <kbd>Enter</kbd> 保存。</p>
+
+    <h3>优先级</h3>
+    <div class="color-row">
+      <div class="color-dot"><div class="dot" style="background:#ef4444"></div>高优先级（红色标记）</div>
+      <div class="color-dot"><div class="dot" style="background:#f59e0b"></div>中优先级（黄色标记）</div>
+      <div class="color-dot"><div class="dot" style="background:#22c55e"></div>低优先级（绿色标记）</div>
+    </div>
+    <p>列表默认按优先级从高到低、创建时间从新到旧排序。</p>
+
+    <h3>负责人分类</h3>
+    <p>顶部 Tab 按负责人筛选，括号内显示该分类下的任务数量：</p>
+    <div class="color-row">
+      <span class="badge badge-purple">自己</span>
+      <span class="badge badge-blue">研发</span>
+      <span class="badge badge-green">组长</span>
+      <span class="badge badge-yellow">插画</span>
+    </div>
+
+    <h3>操作</h3>
+    <table>
+      <tr><th>操作</th><th>说明</th></tr>
+      <tr><td>点击复选框</td><td>标记任务完成 / 未完成</td></tr>
+      <tr><td>点击 ✕ 按钮</td><td>删除任务</td></tr>
+      <tr><td>按日期筛选</td><td>在顶部选择日期范围过滤</td></tr>
+      <tr><td>评论备注</td><td>展开任务后可添加文字备注</td></tr>
+    </table>
+  </section>
+
+  <!-- 笔记 -->
+  <section class="chapter" id="notes">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#fef9c3">📝</div>
+      笔记
+    </div>
+
+    <h3>创建笔记</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>填写「标题」（可选，留空则自动用正文首行作标题）</span></li>
+      <li><span class="step-num">2</span><span>在富文本编辑区输入内容，工具栏支持格式化操作</span></li>
+      <li><span class="step-num">3</span><span>在底部标签栏输入标签（空格或逗号分隔），方便后续搜索</span></li>
+      <li><span class="step-num">4</span><span>点「保存笔记」或按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 保存</span></li>
+    </ul>
+
+    <h3>富文本格式</h3>
+    <table>
+      <tr><th>格式</th><th>工具栏按钮</th><th>快捷键</th></tr>
+      <tr><td>加粗</td><td><strong>B</strong></td><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td></tr>
+      <tr><td>斜体</td><td><em>I</em></td><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td></tr>
+      <tr><td>下划线</td><td>U</td><td><kbd>Ctrl</kbd>+<kbd>U</kbd></td></tr>
+      <tr><td>删除线</td><td>S</td><td>—</td></tr>
+      <tr><td>文字颜色 / 高亮</td><td>A / 荧光笔</td><td>—</td></tr>
+      <tr><td>有序 / 无序列表</td><td>① / ≡</td><td>—</td></tr>
+      <tr><td>任务复选框</td><td>☑</td><td>—</td></tr>
+      <tr><td>缩进 / 减少缩进</td><td>→ / ←</td><td>—</td></tr>
+      <tr><td>对齐方式</td><td>对齐图标</td><td>—</td></tr>
+    </table>
+
+    <h3>折叠 / 展开</h3>
+    <p>保存后的笔记默认折叠为一行预览（标题 + 正文首行）。点击预览行展开查看完整内容，再次点击收起。展开状态在搜索过滤后也会保留。</p>
+
+    <h3>编辑笔记</h3>
+    <p>展开笔记后点击 ✏️ 按钮，或在收起状态点击右侧 ✏️ 按钮打开编辑窗口，修改标题、内容、标签后保存。</p>
+
+    <h3>插图功能</h3>
+    <p>展开笔记后，底部「🖼 插图」区域可上传图片。图片以浮动缩略图形式附在笔记右侧，不占用文字排列空间，点击缩略图可放大查看。</p>
+
+    <h3>附件（压缩包）</h3>
+    <p>支持上传 <span class="badge badge-blue">.zip</span> <span class="badge badge-blue">.rar</span> <span class="badge badge-blue">.7z</span> <span class="badge badge-blue">.tar</span> <span class="badge badge-blue">.gz</span> 等压缩包文件（单文件上限 5MB）。</p>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>写笔记时底部点「📎 附件」按钮选择文件</span></li>
+      <li><span class="step-num">2</span><span>保存后附件以芯片样式显示在笔记展开区</span></li>
+      <li><span class="step-num">3</span><span>点击附件芯片即可下载原始文件</span></li>
+      <li><span class="step-num">4</span><span>点击芯片右侧 ✕ 删除附件</span></li>
+    </ul>
+
+    <h3>批注与插图（文字选中模式）</h3>
+    <p>展开笔记后，在正文中<strong>拖选文字</strong>，松手后浮条出现：</p>
+    <table>
+      <tr><th>按钮</th><th>效果</th><th>高亮颜色</th></tr>
+      <tr><td>✏️ 批注</td><td>为选中文字添加文字说明</td><td>🟡 黄色</td></tr>
+      <tr><td>🖼 插图</td><td>为选中文字附加一张图片</td><td>🔵 蓝色</td></tr>
+    </table>
+    <p>批注和插图可以同时存在，此时高亮为蓝紫渐变色。点击高亮文字弹出详情，再次点击关闭，支持编辑文字、替换图片、单独删除或全部删除。</p>
+
+    <h3>搜索</h3>
+    <p>列表上方搜索框支持按正文内容或标签关键词过滤。</p>
+  </section>
+
+  <!-- 日记 -->
+  <section class="chapter" id="diary">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#fce7f3">📔</div>
+      日记
+    </div>
+
+    <h3>写日记</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>点击「✏️ 写日记」打开编辑窗口</span></li>
+      <li><span class="step-num">2</span><span>选择日期、填写标题（可选）和正文内容</span></li>
+      <li><span class="step-num">3</span><span>可插入图片（内嵌或悬浮贴图），悬浮贴图支持拖动和调整大小</span></li>
+      <li><span class="step-num">4</span><span>点「💾 保存日记」完成</span></li>
+    </ul>
+
+    <h3>自动草稿</h3>
+    <p>写日记过程中每隔约 1.2 秒自动将内容保存为草稿。意外关闭页面后，重新点「写日记」会自动恢复上次未保存的内容，底部显示「草稿已自动保存」提示。</p>
+
+    <h3>日历视图</h3>
+    <p>页面顶部日历可直观查看哪些日期有日记记录（标有点标记）。点击某一日期可在右侧面板快速预览当天日记内容，并可直接写当天日记。</p>
+
+    <h3>天气记录</h3>
+    <p>日记可选择当日天气（晴天☀️、多云⛅、阴天🌥️、小雨🌧️、大雨⛈️、雪❄️ 等），天气图标显示在日历对应日期上，带有动态效果。</p>
+
+    <h3>批注与插图</h3>
+    <p>日记编辑器和已保存的日记列表均支持与笔记相同的<strong>拖选文字批注和插图</strong>功能，使用方式完全一致。</p>
+
+    <h3>从日记生成笔记</h3>
+    <p>每条日记右上角有「📝 生成笔记」按钮，点击后日记内容按段落拆分为多条候选项，可勾选需要保留的段落并添加标签，确认后批量生成到笔记模块。</p>
+
+    <h3>密码保护</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>点击顶栏「🔓 设置密码」按钮</span></li>
+      <li><span class="step-num">2</span><span>输入密码（至少 4 位）并确认</span></li>
+      <li><span class="step-num">3</span><span>设置后，每次进入日记 Tab 需输入密码才能查看</span></li>
+      <li><span class="step-num">4</span><span>本次会话（页面不刷新）解锁一次即可，刷新后需重新验证</span></li>
+      <li><span class="step-num">5</span><span>点「🔒 修改密码」可修改或删除密码，删除后恢复无限制访问</span></li>
+    </ul>
+    <div class="warn">
+      <div class="warn-icon">⚠️</div>
+      <div>密码经 SHA-256 哈希处理后存储，无法反查明文。如忘记密码，需手动清除 localStorage 中的 <code>diary_pwd_hash_v1</code> 键（会保留日记数据）。</div>
+    </div>
+  </section>
+
+  <!-- AI 资讯 -->
+  <section class="chapter" id="ainews">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#dbeafe">🤖</div>
+      AI 资讯
+    </div>
+    <p>切换到「AI 资讯」Tab 后自动加载最新 AI 行业动态，包含以下来源：</p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-card-icon">📰</div><div class="feat-card-title">The Verge</div><div class="feat-card-desc">科技媒体综合报道</div></div>
+      <div class="feat-card"><div class="feat-card-icon">📰</div><div class="feat-card-title">VentureBeat</div><div class="feat-card-desc">创业与 AI 技术深度</div></div>
+      <div class="feat-card"><div class="feat-card-icon">📰</div><div class="feat-card-title">TechCrunch</div><div class="feat-card-desc">科技创业新闻</div></div>
+      <div class="feat-card"><div class="feat-card-icon">🦞</div><div class="feat-card-title">OpenClaw</div><div class="feat-card-desc">OpenClaw 最新版本发布</div></div>
+    </div>
+
+    <h3>每日速览</h3>
+    <p>每个板块顶部有置顶摘要框，用中文概括该板块的最新动态，方便快速浏览。</p>
+
+    <h3>中文翻译</h3>
+    <p>点击顶部「中译」按钮可将所有英文标题自动翻译为中文（使用 MyMemory 免费翻译 API 或 DeepSeek API）。</p>
+
+    <h3>配置 DeepSeek API（可选）</h3>
+    <p>在页面设置（齿轮图标）中填入 DeepSeek API Key，可获得更高质量的中文翻译和 AI 摘要。不填写时使用免费翻译接口。</p>
+
+    <div class="info">
+      <div class="info-icon">ℹ️</div>
+      <div>AI 资讯功能需要联网，若显示加载失败，请检查网络连接。受 CORS 限制，部分来源会自动切换备用代理。</div>
+    </div>
+  </section>
+
+  <!-- 提醒 -->
+  <section class="chapter" id="reminder">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#dcfce7">⏰</div>
+      定时提醒
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>切换到「提醒」Tab</span></li>
+      <li><span class="step-num">2</span><span>开启「启用提醒」开关</span></li>
+      <li><span class="step-num">3</span><span>点「添加时间」设置提醒时刻（可添加多个）</span></li>
+      <li><span class="step-num">4</span><span>填写提醒消息内容（默认为「记得记录今天的经验和总结」）</span></li>
+      <li><span class="step-num">5</span><span>浏览器会在设定时间弹出系统通知</span></li>
+    </ul>
+    <div class="warn">
+      <div class="warn-icon">⚠️</div>
+      <div>首次使用时浏览器会请求通知权限，请点击「允许」。若拒绝后想重新开启，需在浏览器地址栏左侧的网站设置中手动开启通知权限。</div>
+    </div>
+  </section>
+
+  <!-- 批注与插图 -->
+  <section class="chapter" id="annotation">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#fef9c3">🖊</div>
+      批注与插图详解
+    </div>
+
+    <h3>创建批注</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>展开一条笔记（或打开日记编辑器），在正文中拖选想要标注的文字</span></li>
+      <li><span class="step-num">2</span><span>松手后，选中文字上方出现黑色浮条，有「✏️ 批注」和「🖼 插图」两个按钮</span></li>
+      <li><span class="step-num">3</span><span>点「✏️ 批注」→ 输入批注文字 → 点「确认」</span></li>
+      <li><span class="step-num">4</span><span>选中文字变为 <mark style="background:#fef08a;border-bottom:2px solid #f59e0b;padding:1px 2px;border-radius:3px">黄色高亮</mark></span></li>
+    </ul>
+
+    <h3>创建插图</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>同样拖选文字，点「🖼 插图」</span></li>
+      <li><span class="step-num">2</span><span>选择本地图片文件（自动压缩）</span></li>
+      <li><span class="step-num">3</span><span>选中文字变为 <mark style="background:#bfdbfe;border-bottom:2px solid #3b82f6;padding:1px 2px;border-radius:3px">蓝色高亮</mark></span></li>
+    </ul>
+
+    <h3>高亮颜色含义</h3>
+    <div class="color-row">
+      <div class="color-dot"><div class="dot" style="background:#fef08a;border:2px solid #f59e0b"></div>只有批注文字</div>
+      <div class="color-dot"><div class="dot" style="background:#bfdbfe;border:2px solid #3b82f6"></div>只有插图</div>
+      <div class="color-dot"><div class="dot" style="background:linear-gradient(90deg,#bfdbfe 50%,#e9d5ff);;border:2px solid #818cf8"></div>批注 + 插图都有</div>
+    </div>
+
+    <h3>查看 / 编辑 / 删除</h3>
+    <table>
+      <tr><th>操作</th><th>说明</th></tr>
+      <tr><td>点击高亮文字</td><td>弹出详情气泡，显示批注内容和/或图片</td></tr>
+      <tr><td>再次点击</td><td>收起详情气泡（切换）</td></tr>
+      <tr><td>✏️ 编辑</td><td>修改批注文字，点「保存」确认</td></tr>
+      <tr><td>🔄 替换</td><td>替换附加的图片</td></tr>
+      <tr><td>删除批注 / 删除插图</td><td>单独删除其中一项，另一项保留</td></tr>
+      <tr><td>🗑 全部删除</td><td>删除整个标注，文字恢复普通样式</td></tr>
+    </table>
+  </section>
+
+  <!-- 数据管理 -->
+  <section class="chapter" id="data">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#f1f5f9">💾</div>
+      数据管理
+    </div>
+
+    <h3>导出数据</h3>
+    <p>点击页面右上角齿轮图标 ⚙️ → 「导出数据」，所有数据（待办、笔记、日记、提醒设置等）会打包为一个 <strong>.json</strong> 文件下载到本地。</p>
+
+    <h3>导入数据</h3>
+    <p>点击「导入数据」按钮，选择之前导出的 .json 文件，数据将覆盖当前本地数据并重新渲染界面。</p>
+
+    <div class="warn">
+      <div class="warn-icon">⚠️</div>
+      <div>导入操作会<strong>完全覆盖</strong>当前数据，请在导入前先导出当前数据作为备份。</div>
+    </div>
+
+    <h3>数据存储说明</h3>
+    <table>
+      <tr><th>数据类型</th><th>localStorage 键名</th></tr>
+      <tr><td>待办事项</td><td><code>daily_todos</code></td></tr>
+      <tr><td>笔记</td><td><code>daily_notes</code></td></tr>
+      <tr><td>日记</td><td><code>daily_diaries</code></td></tr>
+      <tr><td>提醒设置</td><td><code>daily_reminders</code></td></tr>
+      <tr><td>日记草稿</td><td><code>diary_draft_v1</code></td></tr>
+      <tr><td>日记密码哈希</td><td><code>diary_pwd_hash_v1</code></td></tr>
+      <tr><td>AI 翻译缓存</td><td><code>news_trans_cache</code></td></tr>
+    </table>
+  </section>
+
+  <!-- 页面设置 -->
+  <section class="chapter" id="settings">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#f0fdf4">⚙️</div>
+      页面设置
+    </div>
+    <p>点击右上角齿轮图标 ⚙️ 打开设置面板，可调整以下布局参数：</p>
+    <table>
+      <tr><th>设置项</th><th>说明</th></tr>
+      <tr><td>左右留白</td><td>调整页面左右两侧的空白宽度</td></tr>
+      <tr><td>上下留白</td><td>调整页面顶部和底部的空白高度</td></tr>
+      <tr><td>内容最大宽度</td><td>限制主内容区域的最大宽度，适合大屏使用</td></tr>
+      <tr><td>日记纸张留白</td><td>调整日记编辑区内部的内边距</td></tr>
+      <tr><td>DeepSeek API Key</td><td>填入后启用高质量 AI 翻译和摘要</td></tr>
+    </table>
+    <div class="tip">
+      <div class="tip-icon">💡</div>
+      <div>页面布局设置会自动保存，刷新页面后依然生效。</div>
+    </div>
+  </section>
+
+  <!-- 快捷键 -->
+  <section class="chapter" id="shortcut">
+    <div class="chapter-title">
+      <div class="chapter-icon" style="background:#ede9fe">⌨️</div>
+      快捷键总览
+    </div>
+    <table>
+      <tr><th>快捷键</th><th>功能</th><th>适用区域</th></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>保存笔记</td><td>笔记编辑器</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>加粗</td><td>富文本编辑器</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>斜体</td><td>富文本编辑器</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>U</kbd></td><td>下划线</td><td>富文本编辑器</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>确认解锁</td><td>日记密码输入框</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>确认批注</td><td>批注输入框</td></tr>
+      <tr><td><kbd>Enter</kbd> / <kbd>,</kbd></td><td>添加标签</td><td>日记生成笔记标签输入</td></tr>
+    </table>
+  </section>
+
+  <hr>
+  <p style="text-align:center;color:#94a3b8;font-size:13px;padding:20px 0">
+    Daily · 个人效率工具说明书 · 所有数据本地存储，隐私安全
+  </p>
+
+</main>
+
+<script>
+  // 平滑滚动
+  document.querySelectorAll('.sidebar a').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+  // 高亮当前章节
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        document.querySelectorAll('.sidebar a').forEach(a => a.style.borderLeftColor = '');
+        const link = document.querySelector(`.sidebar a[href="#${en.target.id}"]`);
+        if (link) link.style.borderLeftColor = '#6366f1';
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.chapter').forEach(c => observer.observe(c));
+</script>
+</body>
+</html>

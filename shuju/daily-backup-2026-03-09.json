@@ -1,0 +1,80 @@
+{
+  "_version": 1,
+  "_exported": "2026-03-09T10:59:43.255Z",
+  "todos": [
+    {
+      "id": "mmiwgqxv652o",
+      "text": "抱歉动作的需求还没做-- AI侧",
+      "completed": false,
+      "priority": "mid",
+      "person": "dev",
+      "date": "2026-03-09",
+      "createdAt": "2026-03-09T08:09:01.795Z"
+    },
+    {
+      "id": "mmiv7pbto09i",
+      "text": "安卓的研发说有的机型小白特别卡，甚至出现撕裂的状况，他想尝试把小白的清晰度降低一半，再把帧率减少，弄好了给咱们看看效果",
+      "completed": false,
+      "priority": "high",
+      "person": "dev",
+      "date": "2026-03-09",
+      "createdAt": "2026-03-09T07:34:00.185Z"
+    },
+    {
+      "id": "mmiv7bbrnqrz",
+      "text": "开头打招呼有时出现有时不出现，是当前已知问题，研发正在解决",
+      "completed": false,
+      "priority": "mid",
+      "person": "dev",
+      "date": "2026-03-09",
+      "createdAt": "2026-03-09T07:33:42.039Z"
+    },
+    {
+      "id": "mmiv6pzmoilq",
+      "text": "AI触发Good标签前面会接说话动画，暂无好的解决办法",
+      "completed": false,
+      "priority": "low",
+      "person": "dev",
+      "date": "2026-03-09",
+      "createdAt": "2026-03-09T07:33:14.387Z"
+    },
+    {
+      "id": "mmiv6cjw33sx",
+      "text": "明确Awesome标签动画修改完成时间点，好验收",
+      "completed": false,
+      "priority": "mid",
+      "person": "lead",
+      "date": "2026-03-09",
+      "createdAt": "2026-03-09T07:32:56.972Z"
+    }
+  ],
+  "notes": null,
+  "reminders": {
+    "enabled": true,
+    "times": [
+      "11:00",
+      "15:00",
+      "17:00"
+    ],
+    "message": "记得记录今天遇到的问题、完成的事项和经验总结！",
+    "triggered": {
+      "16:00": "2026-03-09",
+      "17:00": "2026-03-09"
+    },
+    "log": [
+      {
+        "time": "16:00",
+        "date": "2026-03-09"
+      },
+      {
+        "time": "17:00",
+        "date": "2026-03-09"
+      }
+    ]
+  },
+  "diaries": null,
+  "weatherData": {
+    "2026-03-09": "sunny"
+  },
+  "pageSettings": null
+}
